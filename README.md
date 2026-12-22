@@ -21,7 +21,7 @@ Công cụ Python (đóng gói dạng AI Skill) tự động thu thập giá tr�
 
 ## Cài đặt
 ```bash
-git clone https://github.com/<your-username>/muasamcong-price-checker.git
+git clone https://github.com/tvh-12/muasamcong-price-checker.git
 cd muasamcong-price-checker
 
 python -m venv .venv
