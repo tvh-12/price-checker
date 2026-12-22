@@ -1,5 +1,3 @@
-# muasamcong-price-checker
-
 **AI Skill + công cụ Python** giúp tự động hóa quy trình thu thập giá trúng thầu trên Hệ thống mạng đấu thầu quốc gia (`https://muasamcong.mof.gov.vn/web/guest/contractor-selection?render=index`), tra cứu giá thị trường từ nhiều nguồn trên Internet, so sánh chênh lệch và xuất báo cáo Excel/JSON/CSV có cảnh báo.
 
 ---
