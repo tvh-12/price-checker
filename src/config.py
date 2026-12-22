@@ -37,7 +37,7 @@ def _get_env_int(name: str, default: int) -> int:
 
 @dataclass
 class Config:
-    """Runtime configuration for muasamcong-price-checker."""
+    """Runtime configuration for price-checker."""
 
     # LLM
     gemini_api_key: str = ""

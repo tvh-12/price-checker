@@ -93,16 +93,16 @@ GOOGLE_CSE_ID=
 ## 2. Hướng dẫn cài đặt và sử dụng theo từng nền tảng
 
 ### 2.1. Claude
-- **Claude Code (CLI):** Copy/clone repo vào thư mục skills để gọi trực tiếp bằng `/muasamcong-price-checker`:
+- **Claude Code (CLI):** Copy/clone repo vào thư mục skills để gọi trực tiếp bằng `/price-checker`:
   ```powershell
   # Dùng toàn máy (global)
-  git clone https://github.com/tvh-12/price-checker.git "$HOME\.claude\skills\muasamcong-price-checker"
+  git clone https://github.com/tvh-12/price-checker.git "$HOME\.claude\skills\price-checker"
   # Hoặc chỉ trong 1 project
-  git clone https://github.com/tvh-12/price-checker.git ".claude\skills\muasamcong-price-checker"
+  git clone https://github.com/tvh-12/price-checker.git ".claude\skills\price-checker"
   ```
   Sau đó cài `requirements.txt`, `playwright install chromium` và tạo `.env` bên trong thư mục skill vừa clone. Khi chat với Claude Code, gõ:
   ```text
-  /muasamcong-price-checker kiểm tra giá từ khóa "STEM" tối đa 2 gói thầu
+  /price-checker kiểm tra giá từ khóa "STEM" tối đa 2 gói thầu
   ```
 - **Claude Desktop / Claude Projects (web):** Claude web/desktop không trực tiếp chạy Playwright trên máy bạn. Hãy:
   1. Tải file [`SKILL.md`](SKILL.md) lên mục **Project Knowledge** (hoặc dán vào Custom Instructions) để Claude hiểu quy trình, định dạng Excel và cách đọc 3 sheet báo cáo.
@@ -112,7 +112,7 @@ GOOGLE_CSE_ID=
 ### 2.2. Gemini
 - **Gemini CLI:** Clone repo vào thư mục skills của Gemini CLI:
   ```powershell
-  git clone https://github.com/tvh-12/price-checker.git "$HOME\.gemini\skills\muasamcong-price-checker"
+  git clone https://github.com/tvh-12/price-checker.git "$HOME\.gemini\skills\price-checker"
   ```
   Cài thư viện + tạo `.env` trong thư mục đó, rồi yêu cầu Gemini CLI chạy skill bằng ngôn ngữ tự nhiên hoặc gọi lệnh `python -m src.main ...`.
 - **Gemini Gems / Google AI Studio (web):** Không có terminal chạy Playwright trực tiếp. Hãy đính kèm [`SKILL.md`](SKILL.md) làm **Knowledge / System Instructions** cho Gem, chạy script trên máy để lấy báo cáo `.xlsx`/`.json`/`.csv`, sau đó upload kết quả vào Gem để phân tích.
@@ -129,9 +129,9 @@ GOOGLE_CSE_ID=
 
 | Nền tảng | Thư mục global | Thư mục theo project |
 | --- | --- | --- |
-| **Antigravity** | `~/.gemini/antigravity/skills/muasamcong-price-checker/` | `.agents/skills/muasamcong-price-checker/` |
-| **Cursor** | `~/.cursor/skills/muasamcong-price-checker/` | `.cursor/skills/muasamcong-price-checker/` |
-| **Codex CLI** | `~/.codex/skills/muasamcong-price-checker/` | `.codex/skills/muasamcong-price-checker/` |
+| **Antigravity** | `~/.gemini/antigravity/skills/price-checker/` | `.agents/skills/price-checker/` |
+| **Cursor** | `~/.cursor/skills/price-checker/` | `.cursor/skills/price-checker/` |
+| **Codex CLI** | `~/.codex/skills/price-checker/` | `.codex/skills/price-checker/` |
 
 ### 2.5. Chạy trực tiếp bằng Python (CLI)
 Không cần gắn vào AI agent nào, chỉ cần mở terminal **bên trong thư mục repo** (nơi có thư mục `src/`):
@@ -167,11 +167,11 @@ python -m src.main --keyword "STEM" --limit 2 --headed --threshold 20 --verbose
 
 ### Prompt mẫu cho AI Agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI)
 - Test nhanh không tốn API:
-  > *"Chạy skill `muasamcong-price-checker` ở chế độ `--mock` với từ khóa `"STEM"`, giới hạn 2 gói thầu, sau đó tóm tắt các dòng `HIGH_PRICE_ALERT` và `LOW_CONFIDENCE`."*
+  > *"Chạy skill `price-checker` ở chế độ `--mock` với từ khóa `"STEM"`, giới hạn 2 gói thầu, sau đó tóm tắt các dòng `HIGH_PRICE_ALERT` và `LOW_CONFIDENCE`."*
 - Test từ file Excel có sẵn:
-  > *"Dùng `muasamcong-price-checker` kiểm tra file `data/downloads/IB2600622886-00.xlsx` với ngưỡng cảnh báo 15%, liệt kê 5 mặt hàng chênh cao nhất kèm link nguồn."*
+  > *"Dùng `price-checker` kiểm tra file `data/downloads/IB2600622886-00.xlsx` với ngưỡng cảnh báo 15%, liệt kê 5 mặt hàng chênh cao nhất kèm link nguồn."*
 - Chạy thật trên cổng đấu thầu:
-  > *"Dùng `muasamcong-price-checker` tìm từ khóa `"máy tính"`, tối đa 2 gói thầu ở chế độ `--headed`, ngưỡng 20%."*
+  > *"Dùng `price-checker` tìm từ khóa `"máy tính"`, tối đa 2 gói thầu ở chế độ `--headed`, ngưỡng 20%."*
 
 ### Cách đọc báo cáo đầu ra (`reports/<keyword>_<timestamp>.xlsx`)
 Trong sheet **`Chi tiết so sánh giá`**:

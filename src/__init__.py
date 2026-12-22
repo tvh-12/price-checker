@@ -1,4 +1,4 @@
-"""muasamcong-price-checker: Automated bid price checking toolkit."""
+"""price-checker: Automated bid price checking toolkit."""
 
 __all__ = [
     "config",

@@ -1,4 +1,4 @@
-"""CLI entry point for muasamcong-price-checker."""
+"""CLI entry point for price-checker."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 def _parse_args(argv: List[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="muasamcong-price-checker",
+        prog="price-checker",
         description=(
             "Thu thập giá trúng thầu trên muasamcong.mof.gov.vn và so sánh với "
             "giá thị trường đa nguồn trên Internet."
@@ -94,7 +94,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
 
     label = cfg.keyword or (cfg.input_excel.stem if cfg.input_excel else "report")
     logger.info(
-        "Starting muasamcong-price-checker | target=%r | limit=%d | threshold=%.1f%% | mock=%s | search=%s",
+        "Starting price-checker | target=%r | limit=%d | threshold=%.1f%% | mock=%s | search=%s",
         label,
         cfg.limit,
         cfg.alert_threshold_pct,

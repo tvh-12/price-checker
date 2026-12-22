@@ -1,11 +1,11 @@
 ---
-name: muasamcong-price-checker
+name: price-checker
 description: Tự động hóa thu thập giá trúng thầu trên Hệ thống mạng đấu thầu quốc gia (muasamcong.mof.gov.vn), đọc cả bảng hàng hóa và bảng dịch vụ liên quan, sinh truy vấn thông minh bằng LLM, tra cứu giá thị trường đa nguồn, so sánh chênh lệch và xuất báo cáo Excel/JSON/CSV có cảnh báo.
 ---
 
-# muasamcong-price-checker Skill
+# price-checker Skill
 
-Skill này giúp AI Agent gọi bộ công cụ Python `muasamcong-price-checker` để kiểm tra, đối chiếu giá trúng thầu trên `muasamcong.mof.gov.vn` với giá thị trường trên Internet.
+Skill này giúp AI Agent gọi bộ công cụ Python `price-checker` để kiểm tra, đối chiếu giá trúng thầu trên `muasamcong.mof.gov.vn` với giá thị trường trên Internet.
 
 ## Khi nào sử dụng
 - Người dùng cung cấp từ khóa đấu thầu (ví dụ: `"STEM"`, `"thiết bị y tế"`, `"máy tính"`) và muốn kiểm tra giá trúng thầu so với giá thị trường.
