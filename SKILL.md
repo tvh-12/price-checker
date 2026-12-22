@@ -52,6 +52,18 @@ Sau khi chạy thành công, các file được sinh ra trong `reports/`:
   3. `Dữ liệu nguồn web`: toàn bộ bản ghi giá trích xuất được từ Internet (`source_url`, `source_name`, `matched_product_name`, `matched_model`, `price_raw`, `currency`, `price_vnd`, `vat_included`, `match_confidence`, `notes`).
 - `reports/<keyword>_<timestamp>.json` và `.csv`: dữ liệu phẳng/cấu trúc để tích hợp tiếp.
 
+## Quy tắc trình bày kết quả trong khung chat (BẮT BUỘC cho Agent)
+Ngay sau khi chạy xong `python -m src.main ...`, Agent **phải** hiển thị kết quả trực tiếp trong khung chat/phiên làm việc của người dùng:
+1. **Đưa rõ file báo cáo kết quả cuối cùng** (dạng link có thể bấm / đường dẫn tuyệt đối):
+   - File chính: `reports/<keyword>_<timestamp>.xlsx` (nêu rõ 3 sheet: `Tổng quan gói thầu`, `Chi tiết so sánh giá`, `Dữ liệu nguồn web`).
+   - File phụ: `reports/<keyword>_<timestamp>.json` và `.csv`.
+   - Phân biệt rõ với file gốc đầu vào trong `data/downloads/` (không nhầm file gốc là kết quả cuối cùng).
+2. **Đọc file `.json` (hoặc `.xlsx`) vừa sinh ra và tóm tắt ngắn gọn ngay trong chat**:
+   - Tổng số gói thầu, tổng số mặt hàng, số lượng theo từng trạng thái: `OK`, `HIGH_PRICE_ALERT`, `LOW_CONFIDENCE`.
+   - Bảng Markdown các mặt hàng **`HIGH_PRICE_ALERT`** (nếu có): Tên hàng | Giá trúng thầu (VND) | Giá TT trung vị (VND) | Chênh lệch (%) | Link nguồn tham khảo.
+   - Ghi chú ngắn nếu có nhiều dòng `LOW_CONFIDENCE` (chưa tìm thấy giá công khai, hàng gia công, dịch vụ liên quan, hoặc độ khớp thấp).
+3. Nếu nền tảng hỗ trợ đính kèm/preview file trực tiếp trong chat, hãy đính kèm hoặc hiển thị preview của file `.xlsx` kết quả.
+
 ## Lưu ý cho Agent
 - Luôn kiểm tra `.env` hoặc biến môi trường (`GEMINI_API_KEY`, `TAVILY_API_KEY` / `SERPAPI_KEY` / `GOOGLE_CSE_API_KEY` + `GOOGLE_CSE_ID`). Nếu chưa có API key, đề xuất dùng `--mock` hoặc hướng dẫn người dùng cấu hình từ `.env.example`.
 - Không tự ý vượt reCAPTCHA hay anti-bot: nếu `muasamcong` hiển thị CAPTCHA, chạy với `--headed` để người dùng tự hoàn tất xác minh trong cửa sổ trình duyệt.
