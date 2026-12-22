@@ -2,30 +2,14 @@
 
 ---
 
-## 1. Skill này làm được gì?
+## 1. Yêu cầu chuẩn bị
 
-- **Tìm kiếm & lọc gói thầu tự động** trên `muasamcong.mof.gov.vn` bằng Playwright (`--headed` / `--headless`), lưu phiên/cookie, chỉ lấy gói có nhãn **`"Có nhà thầu trúng thầu"`**.
-- **Tự tải file Excel chi tiết** (nút **`Xuất Excel`** ở tab *Kết quả lựa chọn nhà thầu*), tự động fallback sang đọc bảng HTML nếu không tải được Excel.
-- **Hỗ trợ cả 2 định dạng Excel thực tế**: bảng **hàng hóa** và bảng **dịch vụ liên quan** (sheet `Danh sách hàng hóa`).
-- **Chuẩn hóa số tiền Việt Nam** (`"5.300.000"` → `5300000`), xử lý ô trống, `"Không có"`, `"Đặt hàng gia công theo yêu cầu"`.
-- **Sinh truy vấn tìm kiếm thông minh**: tách các hãng/model gộp dấu `;` bằng Gemini API (có rule-based fallback nếu chưa có key).
-- **Tra cứu giá đa nguồn cắm-rút**: hỗ trợ `Tavily`, `SerpAPI`, `Google Custom Search` và chế độ `--mock` (test không tốn API key).
-- **Trích xuất giá bằng LLM (Structured JSON)** kèm quy đổi ngoại tệ (`VND`/`USD`/`EUR`), VAT và độ khớp `0–100%` (có regex fallback).
-- **Chống trùng lặp bằng SQLite** theo `ma_tbmt` (lần chạy sau không quét lại gói cũ trừ khi thêm `--force`).
-- **Xuất báo cáo chuyên nghiệp** vào `reports/`:
-  - `.xlsx` gồm 3 sheet: **`Tổng quan gói thầu`**, **`Chi tiết so sánh giá`** (tô đỏ `HIGH_PRICE_ALERT`, tô vàng `LOW_CONFIDENCE`, hyperlink nguồn), **`Dữ liệu nguồn web`**.
-  - `.json` và `.csv` để dễ tích hợp tiếp.
-
----
-
-## 2. Yêu cầu chuẩn bị
-
-### 2.1. Công cụ cần có
+### 1.1. Công cụ cần có
 - **Python 3.11+** (tối thiểu 3.10).
 - **Git**.
 - Kết nối Internet (khi chạy thật; chế độ `--mock` không cần Internet).
 
-### 2.2. Clone repo và cài đặt thư viện
+### 1.2. Clone repo và cài đặt thư viện
 
 ```powershell
 git clone https://github.com/tvh-12/price-checker.git
@@ -45,7 +29,7 @@ pip install -r requirements.txt
 playwright install chromium
 ```
 
-### 2.3. Tạo file `.env` và phân loại biến môi trường
+### 1.3. Tạo file `.env` và phân loại biến môi trường
 
 Sao chép file mẫu `.env.example` thành `.env`:
 
@@ -106,9 +90,9 @@ GOOGLE_CSE_ID=
 
 ---
 
-## 3. Hướng dẫn cài đặt và sử dụng theo từng nền tảng
+## 2. Hướng dẫn cài đặt và sử dụng theo từng nền tảng
 
-### 3.1. Claude
+### 2.1. Claude
 - **Claude Code (CLI):** Copy/clone repo vào thư mục skills để gọi trực tiếp bằng `/muasamcong-price-checker`:
   ```powershell
   # Dùng toàn máy (global)
@@ -125,7 +109,7 @@ GOOGLE_CSE_ID=
   2. Chạy script Python trên máy bạn để sinh file `reports/*.xlsx` hoặc `*.csv`.
   3. Upload file báo cáo đó lên cuộc trò chuyện để Claude phân tích sâu, tổng hợp phát hiện bất thường và viết nhận xét.
 
-### 3.2. Gemini
+### 2.2. Gemini
 - **Gemini CLI:** Clone repo vào thư mục skills của Gemini CLI:
   ```powershell
   git clone https://github.com/tvh-12/price-checker.git "$HOME\.gemini\skills\muasamcong-price-checker"
@@ -133,7 +117,7 @@ GOOGLE_CSE_ID=
   Cài thư viện + tạo `.env` trong thư mục đó, rồi yêu cầu Gemini CLI chạy skill bằng ngôn ngữ tự nhiên hoặc gọi lệnh `python -m src.main ...`.
 - **Gemini Gems / Google AI Studio (web):** Không có terminal chạy Playwright trực tiếp. Hãy đính kèm [`SKILL.md`](SKILL.md) làm **Knowledge / System Instructions** cho Gem, chạy script trên máy để lấy báo cáo `.xlsx`/`.json`/`.csv`, sau đó upload kết quả vào Gem để phân tích.
 
-### 3.3. ChatGPT
+### 2.3. ChatGPT
 - **Custom GPTs:**
   1. Vào **Explore GPTs → Create**.
   2. Dán nội dung phần hướng dẫn của [`SKILL.md`](SKILL.md) vào ô **Instructions**.
@@ -149,7 +133,7 @@ GOOGLE_CSE_ID=
 | **Cursor** | `~/.cursor/skills/muasamcong-price-checker/` | `.cursor/skills/muasamcong-price-checker/` |
 | **Codex CLI** | `~/.codex/skills/muasamcong-price-checker/` | `.codex/skills/muasamcong-price-checker/` |
 
-### 3.5. Chạy trực tiếp bằng Python (CLI)
+### 2.5. Chạy trực tiếp bằng Python (CLI)
 Không cần gắn vào AI agent nào, chỉ cần mở terminal **bên trong thư mục repo** (nơi có thư mục `src/`):
 
 ```powershell
@@ -179,7 +163,7 @@ python -m src.main --keyword "STEM" --limit 2 --headed --threshold 20 --verbose
 
 ---
 
-## 4. Ví dụ câu lệnh / prompt mẫu để test ngay
+## 3. Ví dụ câu lệnh / prompt mẫu để test ngay
 
 ### Prompt mẫu cho AI Agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI)
 - Test nhanh không tốn API:
@@ -199,7 +183,7 @@ Trong sheet **`Chi tiết so sánh giá`**:
 
 ---
 
-## 5. Lỗi thường gặp & Lưu ý bảo mật
+## 4. Lỗi thường gặp & Lưu ý bảo mật
 
 ### Lỗi thường gặp
 - **`ModuleNotFoundError: No module named 'src'`**
